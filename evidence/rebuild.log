@@ -1,0 +1,78 @@
+Independent build from source on macOS, with the pinned Lean toolchain and
+cached Mathlib and its dependencies. No precompiled modules from this proof
+or the included libraries were used for the first build. The second pass
+in the downloaded repository checked the module and object hashes, rebuilt
+the isolated statements and audit, and exported the proof. The final byte
+comparison used cmp against the original uncompressed proof export.
+
+Selected log lines follow. For the individual module log, the first,
+last and every 500th entry are shown. Local timestamps have been omitted.
+
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking 2234 Lean modules with at most 4 concurrent processes
+1 / 2234 BCCTarget checked 5.5
+500 / 2234 MassSwap535 checked 7.2
+1000 / 2234 ModuliModelAnalytic1506 checked 7.5
+1500 / 2234 Lib.Shimura.Uniformisation.LieExponential checked 21.3
+2000 / 2234 Lib.PadicComparison.Completion.RootSystems checked 19.6
+2234 / 2234 BCCQuantitative checked 5.7
+BUILD OK 2234 modules, 2234 compiled, 0 reused, 9266.0 seconds
+EXACT TARGET MATCH
+OMA.solution uses [propext, Classical.choice, Quot.sound]
+BCC.exact_target uses [propext, Classical.choice, Quot.sound]
+BCC.squarefree_lower_bound uses [propext, Classical.choice, Quot.sound]
+BCC.band_estimate uses [propext, Classical.choice, Quot.sound]
+LFunction_ne_zero_of_half_lt_re uses [propext, Classical.choice, Quot.sound]
+LEAN TYPE AND AXIOM CHECKS PASSED
+BCC VERIFICATION COMPLETE
+
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+PUBLIC PROOF REVISION e5375e407a71ae5dff319145964d3ca4f54b7e18
+PUBLIC REVIEW REVISION 48be62ebb202267596593d84801cfa6e27be3caa
+COMPARED ALL 2234 MODULE SOURCES AND PINNED BUILD SETTINGS
+BOTH PUBLIC ARCHIVES AGREE ON SOURCES, AUDIT, CHALLENGE AND VERIFICATION LOGIC
+CLEAN BUILD FINISHED, REVALIDATING IN DOWNLOADED PROJECT
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+STANDALONE SPECIFICATION OK 73712663 bytes SHA256 ef48a18a7cd64a6d3d8145a6d100d1289dd7e6391932c3484fd1d465965bb1dc
+Checking 2234 Lean modules with at most 3 concurrent processes
+500 / 2234 MassSwap535 cached 0
+1000 / 2234 LeanLabBV.PNTPort.StrongPNT.MellinCalculus cached 0
+1500 / 2234 Lib.General.LinearAlgebra.HaarUnique cached 0
+2000 / 2234 Lib.PadicComparison.Completion.RootSystems cached 0
+BUILD OK 2234 modules, 0 compiled, 2234 reused, 1.6 seconds
+EXACT TARGET MATCH
+EXACT QUANTITATIVE MATCH
+OMA.solution uses [propext, Classical.choice, Quot.sound]
+BCC.exact_target uses [propext, Classical.choice, Quot.sound]
+BCC.squarefree_lower_bound uses [propext, Classical.choice, Quot.sound]
+BCC.band_estimate uses [propext, Classical.choice, Quot.sound]
+LFunction_ne_zero_of_half_lt_re uses [propext, Classical.choice, Quot.sound]
+LEAN TYPE AND AXIOM CHECKS PASSED
+BCC VERIFICATION COMPLETE
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+SUBMITTED FILE HASHES MATCH
+H1, H2 AND H3 DEFINITIONS MATCH BYTE FOR BYTE
+REDUCTION AND BAND ARGUMENT MATCH AFTER DOCUMENTED RENAMINGS
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H1 and BCC.Platform.H1
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H2 and BCC.Platform.H2
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H3 and BCC.Platform.H3
+BCC.Platform.matches1 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.matches2 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.matches3 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof1 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof2 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof3 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.result uses [propext, Classical.choice, Quot.sound]
+ALL THREE INPUTS AND INFINITUDE CHECKED IN LEAN 4.35.0
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXPORT 5470496284 bytes SHA256 731f3d47f017f9b0674de8642c295ff5c83de5452c04af6d9509eef74f461df3
+MATCHING SPECIFICATION 73712663 bytes SHA256 ef48a18a7cd64a6d3d8145a6d100d1289dd7e6391932c3484fd1d465965bb1dc
+THEOREM TYPE MATCH OMA.solution expression 267954
+THEOREM TYPE MATCH BCC.exact_target expression 98768422
+THEOREM TYPE MATCH BCC.squarefree_lower_bound expression 1267033
+THEOREM TYPE MATCH BCC.band_estimate expression 98791337
+BYTE-IDENTICAL PROOF EXPORT FROM THE SEPARATE BUILD
+PUBLIC SOURCE REPRODUCTION COMPLETE

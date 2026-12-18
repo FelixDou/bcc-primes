@@ -27,6 +27,10 @@ This is a standalone project. It proves the proposition specified by Left to Sol
 
 The [Left to Solve pull request](https://github.com/lefttosolve2/open-math-agents/pull/315151) contains a reduction and a proof of its third step. The [supplementary check](platform/README.md) compares the submitted statements and proves all three steps in the standalone project. See the [audit](evidence/reduction-audit.log).
 
+All [six proof replays](evidence/full-replay.log) passed on the same export from the compressed certificate.
+
+The [clean build](evidence/rebuild.log) compiled all 2,234 modules from source with only the pinned Mathlib dependencies cached. The resulting 5,470,496,284-byte proof export matched the original byte for byte.
+
 ### Check the certificate
 
 Use Python 3.9 or later and the official [Lean 4.35.0 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.35.0). Run all commands from this directory. Elan will select the pinned version. The scripts use only the Python standard library and the verification tools bundled in Lean's `bin` directory.

@@ -1,0 +1,230 @@
+Fri Dec 18 14:56:07 UTC 2026
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+MATCHING CERTIFICATE 5470496284 bytes 731f3d47f017f9b0674de8642c295ff5c83de5452c04af6d9509eef74f461df3
+MATCHING SPECIFICATION 73712663 bytes SHA256 ef48a18a7cd64a6d3d8145a6d100d1289dd7e6391932c3484fd1d465965bb1dc
+THEOREM TYPE MATCH OMA.solution expression 267954
+THEOREM TYPE MATCH BCC.exact_target expression 98768422
+THEOREM TYPE MATCH BCC.squarefree_lower_bound expression 1267033
+THEOREM TYPE MATCH BCC.band_estimate expression 98791337
+Checking exported declarations with con-ron
+con-ron: accepted 216560 declarations (--verified)
+
+REPLAY OK con-ron 178.6 seconds
+Checking exported declarations with con-leche
+con-leche: accepted 216560 declarations (--verified)
+
+REPLAY OK con-leche 384.1 seconds
+Checking exported declarations with nanoda_bin
+theorem OMA.solution :
+  Set.Infinite
+    (Set.ofPred
+      (fun (p : Nat) =>
+      And (Nat.Prime p)
+        (forall (q : Nat),
+        Membership.mem (Nat.primeFactors (HAdd.hAdd p (OfNat.ofNat 2))) q → Eq
+          (HMod.hMod q (OfNat.ofNat 4)) (OfNat.ofNat 3)))) :=
+  _
+
+theorem BCC.exact_target : BCC.Target := _
+
+def BCC.Target :
+  Sort 0 :=
+  Set.Infinite
+    (Set.ofPred
+      (fun (p : Nat) =>
+      And (Nat.Prime p)
+        (forall (q : Nat),
+        Membership.mem (Nat.primeFactors (HAdd.hAdd p (OfNat.ofNat 2))) q → Eq
+          (HMod.hMod q (OfNat.ofNat 4)) (OfNat.ofNat 3))))
+
+theorem BCC.squarefree_lower_bound :
+  Exists
+    (fun (k : Nat) =>
+    And (LE.le (OfNat.ofNat 2) k)
+      (Exists
+        (fun (d : Real) =>
+        And (LT.lt (OfNat.ofNat 0) d)
+          (Filter.Eventually
+            (fun (x : Real) =>
+            LE.le (HDiv.hDiv (HMul.hMul d x) (HPow.hPow (Real.log x) (OfNat.ofNat 2)))
+              (Nat.cast (Finset.card (BCC.Counting.family k x)))) Filter.atTop)))) :=
+  _
+
+def BCC.Counting.family (k : Nat) (v : Real) : Finset Nat :=
+  Finset.filter
+    (fun (p : Nat) =>
+    And (Nat.Prime p)
+      (And
+        (forall (q : Nat),
+        Membership.mem (Nat.primeFactors (HAdd.hAdd p (OfNat.ofNat 2))) q → Eq
+          (HMod.hMod q (OfNat.ofNat 4)) (OfNat.ofNat 3))
+        (And (Squarefree (HAdd.hAdd p (OfNat.ofNat 2)))
+          (Eq (Finset.card (Nat.primeFactors (HAdd.hAdd p (OfNat.ofNat 2)))) k))))
+    (Finset.Ioc (Nat.floor v) (Nat.floor (HMul.hMul (OfNat.ofNat 2) v)))
+
+theorem BCC.band_estimate : BCC.Transfer.Estimate := _
+
+def BCC.Transfer.Estimate :
+  Sort 0 :=
+  forall (A : Real),
+  LT.lt (OfNat.ofNat 0) A → Exists
+    (fun (B : Real) =>
+    forall (c κ θ : Real),
+    LE.le (OfNat.ofNat 2) c → LT.lt (OfNat.ofNat 0) θ → LT.lt θ
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+    LT.lt (OfNat.ofNat 0) κ → LT.lt κ θ → LT.lt κ
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) θ)) (OfNat.ofNat 3)) →
+    Exists
+      (fun (K : Nat) =>
+      And (LE.le (OfNat.ofNat 1) K)
+        (Exists
+          (fun (C : Real) =>
+          Exists
+            (fun (x₀ : Real) =>
+            forall (x : Real),
+            LE.le x₀ x → (forall (t : Fin K → Nat),
+            StrictMono t → (let v : Fin K → Real :=
+              fun (i : Fin K) =>
+              HMul.hMul (HPow.hPow (Real.log x) κ) (HPow.hPow (HMul.hMul (OfNat.ofNat 8) c) (t i));
+            (forall (i : Fin K), LE.le (HMul.hMul c (v i)) (HPow.hPow (Real.log x) θ)) → (forall (w :
+                Real),
+            LE.le (HPow.hPow (Real.log x) B) w → LE.le w
+                (Real.exp (HPow.hPow (Real.log x) (HSub.hSub (OfNat.ofNat 1) κ))) →
+            (forall (γ : Nat → Real),
+            (forall (h : Nat), LE.le (abs (γ h)) (OfNat.ofNat 1)) → LE.le
+              (abs
+                (Finset.sum
+                  (Finset.Icc (OfNat.ofNat 1)
+                    (HAdd.hAdd (Nat.floor (HMul.hMul (OfNat.ofNat 2) x)) (OfNat.ofNat 2)))
+                  (fun (h : Nat) => HMul.hMul (γ h) (BCC.Transfer.inner c v x w h))))
+              (HMul.hMul (HMul.hMul C x) (HPow.hPow (Real.log x) (Neg.neg A))))))))))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 221654 declarations with no errors
+
+REPLAY OK nanoda_bin 1649.6 seconds
+Checking exported declarations with leanchecker
+Lean default kernel accepts the solution
+
+REPLAY OK leanchecker 2112.6 seconds
+Checking exported declarations with leanchecker-paranoid
+Lean default kernel accepts the solution
+
+REPLAY OK leanchecker-paranoid 2419.7 seconds
+Checking exported declarations with lean4lean
+[anonymous]:thmDecl g₂_g₃_eq_eisenstein._proof_1_86: lean4lean took 1146
+[anonymous]:thmDecl Data.hasGap_gridParam._proof_1_6: lean4lean took 6363
+[anonymous]:thmDecl Data.hasGap_gridParam._proof_1_4: lean4lean took 2473
+[anonymous]:thmDecl Space.lintegral_encard_ne_top._proof_1_16: lean4lean took 1061
+[anonymous]:thmDecl IsMatch.sign_mul_lowestKType_sub_nonneg._proof_1_9: lean4lean took 2430
+[anonymous]:thmDecl IsMatch.lowestKType_sub_vacuumWeight_eq_neg._proof_1_2: lean4lean took 2263
+[anonymous]:thmDecl IsMatch.unique._proof_1_15: lean4lean took 1490
+[anonymous]:thmDecl Space.isAutomorphic_realConv: lean4lean took 52895
+[anonymous]:thmDecl Data.paramsCorrespond_grid._proof_1_28: lean4lean took 3352
+[anonymous]:thmDecl Data.paramsCorrespond_grid._proof_1_31: lean4lean took 1027
+[anonymous]:thmDecl Algebra.Generators.CotangentSpace.fst_compEquiv: lean4lean took 1163
+[anonymous]:thmDecl CliffordAlgebra.GradedAlgebra.lift_ι_eq: lean4lean took 2474
+[anonymous]:thmDecl exists_norm_eq_norm_one_add_mul._proof_1_8: lean4lean took 1082
+[anonymous]:thmDecl Std.map_integrated: lean4lean took 2196
+[anonymous]:thmDecl RootEdgeProof509.badSplit: lean4lean took 4289
+[anonymous]:thmDecl Space.integral_quotMeasure_eq_classSum: lean4lean took 22156
+[anonymous]:thmDecl Data.fitsParams_auxPair._proof_1_29: lean4lean took 1106
+[anonymous]:thmDecl Data.fitsParams_auxPair._proof_1_6: lean4lean took 1818
+[anonymous]:thmDecl Data.abs_gridParam_le._proof_1_5: lean4lean took 1398
+[anonymous]:thmDecl Data.gridParam_interlace._proof_1_9: lean4lean took 6991
+[anonymous]:thmDecl Data.exists_mul_endPeriod_mem_embValRing._proof_1_20: lean4lean took 1245
+[anonymous]:thmDecl Data.endPeriod_mem: lean4lean took 1268
+[anonymous]:thmDecl exists_mul_mem_integralAbove: lean4lean took 87510
+[anonymous]:thmDecl Parameters.exists_isTightFrame._proof_1_10: lean4lean took 1264
+[anonymous]:thmDecl Data.endPeriod_le._proof_1_34: lean4lean took 2271
+[anonymous]:thmDecl Data.endPeriod_le._proof_1_23: lean4lean took 1414
+[anonymous]:thmDecl Data.paramsCorrespond_first_arrow._proof_1_12: lean4lean took 2169
+[anonymous]:thmDecl Data.paramsCorrespond_first_arrow._proof_1_17: lean4lean took 2332
+[anonymous]:thmDecl Data.exists_isSteep._proof_1_14: lean4lean took 5192
+[anonymous]:thmDecl Data.exists_isSteep._proof_1_19: lean4lean took 1699
+[anonymous]:thmDecl Data.exists_isLevelTidy_iotaPlus_eq: lean4lean took 3789
+[anonymous]:thmDecl ModuleCat.monoidalCategory._proof_4: lean4lean took 1242
+[anonymous]:thmDecl exists_wedderburn: lean4lean took 7204
+[anonymous]:thmDecl IsSplitPrimeToDisc.exists_place_above_ne._proof_1_20: lean4lean took 1322
+[anonymous]:thmDecl IsSplitPrimeToDisc.exists_place_above_ne._proof_1_19: lean4lean took 1919
+[anonymous]:thmDecl local_clauses_of_trace_limit: lean4lean took 1024
+[anonymous]:thmDecl exists_analyticFamily_positiveBall: lean4lean took 2908
+[anonymous]:thmDecl ThetaObject.TorusModel.isRigid_pullback: lean4lean took 3257
+[anonymous]:thmDecl ThetaObject.IsRigid.eq_of_hom: lean4lean took 2299
+[anonymous]:thmDecl ThetaObject.FullStructure.exists_pullback: lean4lean took 5441
+[anonymous]:thmDecl UniversalFamily.GraphClosure.point_surjective: lean4lean took 4605
+[anonymous]:thmDecl UniversalFamily.congruence_step: lean4lean took 3260
+[anonymous]:thmDecl exists_model: lean4lean took 1400
+[anonymous]:thmDecl rank_eq_and_charpoly_eq: lean4lean took 10842
+[anonymous]:thmDecl CategoryTheory.Abelian.Ext.covariant_sequence_exact₁': lean4lean took 1050
+[anonymous]:thmDecl AddCommGrpCat.Colimits.Quot.desc_quotQuotUliftAddEquiv: lean4lean took 1006
+[anonymous]:thmDecl CoeffCompBij.periodAlg_of_almostCoeff: lean4lean took 1088
+[anonymous]:thmDecl exists_tensor_class: lean4lean took 3037
+[anonymous]:thmDecl line_mayer_vietoris: lean4lean took 3143
+[anonymous]:thmDecl aicSubrings.exists_split_mayer_vietoris: lean4lean took 1160
+[anonymous]:thmDecl IsProperOver.proper_base_change: lean4lean took 1270
+[anonymous]:defnDecl IsProperOver.isCohomEquiv_field_extension.match_1_1: lean4lean took 3679
+[anonymous]:thmDecl IsCohomContinuous.isFilteredColimit_adjoin: lean4lean took 3866
+[anonymous]:defnDecl IsProperOver.isCohomEquiv_field_extension.match_1_3: lean4lean took 4186
+[anonymous]:thmDecl IsProperOver.isCohomEquiv_field_extension: lean4lean took 3826
+[anonymous]:thmDecl TorsionCoeff.comp_etaAt: lean4lean took 1373
+[anonymous]:thmDecl ComparedTheory.isGood_of_integrate_params: lean4lean took 1006
+[anonymous]:thmDecl IdealFamily.exists_move_kernel: lean4lean took 15033
+[anonymous]:thmDecl ComparedTheory.isGood_topPoints_of_surjective: lean4lean took 1965
+[anonymous]:thmDecl ComparedTheory.isGood_of_prod_projLine: lean4lean took 1813
+[anonymous]:thmDecl hasLineFormula_tiltTheory: lean4lean took 1334
+[anonymous]:thmDecl LinearMap.lTensor_tensor: lean4lean took 1114
+[anonymous]:thmDecl finite_and_primitive_comparison: lean4lean took 1365
+[anonymous]:thmDecl exists_period_map: lean4lean took 1135
+[anonymous]:thmDecl hodgeTateMap_galois_twist: lean4lean took 6971
+[anonymous]:thmDecl exists_hasHodgeTateWeight: lean4lean took 1928
+[anonymous]:thmDecl ellAdicCohom.continuous_galoisAction: lean4lean took 2117
+[anonymous]:thmDecl EtaleChart.tangent_mem_range_of_jet: lean4lean took 2144
+[anonymous]:thmDecl exists_diagonal_pointClass: lean4lean took 1555
+[anonymous]:thmDecl symbolClass_succ: lean4lean took 2246
+[anonymous]:thmDecl projSpace.hodgeTateMap_pointClass_ne_zero: lean4lean took 2906
+[anonymous]:thmDecl CutsOutLocus.IsNoetherNormalization.pullback_injective: lean4lean took 3855
+[anonymous]:thmDecl ellAdicCohom.woods_hole: lean4lean took 1055
+[anonymous]:thmDecl PadicTest.isLine_rootSystems: lean4lean took 1395
+[anonymous]:thmDecl span_range_crysComparison_pull_eq_top: lean4lean took 3210
+[anonymous]:thmDecl ellAdicCohom.isCrystalline_and_linearFrob_rel: lean4lean took 2104
+[anonymous]:thmDecl exists_thetaFamily_of_points: lean4lean took 1162
+[anonymous]:thmDecl isLinear_and_pairing_eq_of_reduction: lean4lean took 4458
+[anonymous]:thmDecl sphericalCompat_of_odd: lean4lean took 1102
+[anonymous]:thmDecl exists_isFitFamily._proof_1_20: lean4lean took 1369
+[anonymous]:thmDecl crystalline_defect_le._proof_1_22: lean4lean took 1343
+[anonymous]:thmDecl Lift.KummerChart.PairingSide.exists_scaledCupBounds_few_low_jumps._proof_1_21: lean4lean took 1956
+[anonymous]:thmDecl denominatorLe_rowBudget: lean4lean took 4035
+[anonymous]:thmDecl exists_anticyclotomic_twist: lean4lean took 1017
+[anonymous]:thmDecl Data.Pair.isIntegralMeasure_intAlgPart: lean4lean took 2869
+[anonymous]:thmDecl Data.lineMultiplier_integral_and_small._proof_1_58: lean4lean took 1167
+[anonymous]:thmDecl AuxPair.descentsVanish_of_reflectionSum: lean4lean took 1124
+[anonymous]:thmDecl RealPlaceSizes.haarRatio_spec: lean4lean took 11296
+[anonymous]:thmDecl Data.exists_besselSystem: lean4lean took 13548
+[anonymous]:thmDecl classSum_norm_eq: lean4lean took 1031
+[anonymous]:thmDecl Data.instIsAdmissibleEFilling._proof_34: lean4lean took 1177
+[anonymous]:thmDecl Data.instIsAdmissibleEFilling._proof_31: lean4lean took 3067
+[anonymous]:thmDecl Filling.Fits.adelicEquiv_ratEquiv: lean4lean took 1771
+[anonymous]:thmDecl Filling.IsFillingLevel.exists_intermediateGroup_lines: lean4lean took 3984
+[anonymous]:thmDecl Data.exists_isFrobPacking._proof_1_57: lean4lean took 1214
+[anonymous]:thmDecl CMLattice.translatedWpDeriv_add_mem_multiPhiRing._proof_1_15: lean4lean took 4014
+[anonymous]:thmDecl Grading.HasNearLines.step._proof_1_16: lean4lean took 1416
+[anonymous]:thmDecl Data.unfoldStage_even: lean4lean took 1797
+[anonymous]:thmDecl exists_isAdmissibleEval_std._proof_1_20: lean4lean took 2278
+[anonymous]:thmDecl Data.chain₂_pairTranslates_eq_smul_chain: lean4lean took 1505
+[anonymous]:thmDecl Data.le_jetExponent._proof_1_42: lean4lean took 9149
+[anonymous]:thmDecl Data.le_jetExponent._proof_1_37: lean4lean took 1693
+[anonymous]:thmDecl Data.span_short_ramifiedColumns._proof_1_13: lean4lean took 1102
+[anonymous]:thmDecl Data.weylNormSq_Bmu_le._proof_1_55: lean4lean took 1223
+checked 216557 declarations
+
+REPLAY OK lean4lean 1631.4 seconds
+BCC CERTIFICATE VERIFIED
+Fri Dec 18 17:16:26 UTC 2026
