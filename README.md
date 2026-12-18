@@ -1,6 +1,6 @@
 # Infinitude and asymptotic count of BCC primes
 
-[Paper](paper/BCC.pdf) · [LaTeX](paper/BCC.tex) · [Main declaration](src/BCCInfinitude.lean) · [Quantitative result](src/BCCQuantitative.lean) · [Check the statement](src/BCCTarget.lean) · [Review guide](REVIEW.md)
+[aiXiv:2612.07092](https://aixiv.online/abs/2612.07092) · [Paper](paper/BCC.pdf) · [LaTeX](paper/BCC.tex) · [Main declaration](src/BCCInfinitude.lean) · [Quantitative result](src/BCCQuantitative.lean) · [Check the statement](src/BCCTarget.lean) · [Review guide](REVIEW.md)
 
 Are there infinitely many primes `p` such that every prime divisor of `p+2` is congruent to 3 modulo 4? Jones and Zvonkin state this as [Conjecture 1, p. 2, INTEGERS 25 (2025), A75](https://math.colgate.edu/~integers/z75/z75.pdf#page=2). This is the High Impact problem [arxiv-2401.00270](https://lefttosolve.com/p/arxiv-2401.00270). Both 5 and 7 qualify. In particular, 7 qualifies through the repeated factor in 9. The prime 2 fails.
 
@@ -29,7 +29,7 @@ This is a standalone project. It proves the proposition specified by Left to Sol
 
 Use Python 3.9 or later and the official [Lean 4.35.0 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.35.0). Run all commands from this directory. Elan will select the pinned version. The scripts use only the Python standard library and the verification tools bundled in Lean's `bin` directory.
 
-If `BCC.ndjson.gz` is alongside this directory, a proof replay requires no Mathlib download, compilation of the project or network connection after installing Lean. It reads the compressed file, checks the recorded byte count and SHA-256, compares the exported statements, then runs Nanoda and the default Lean kernel.
+Download the [compressed proof export](https://github.com/FelixDou/bcc-primes/releases/download/v1.0.0/BCC.ndjson.gz). If `BCC.ndjson.gz` is alongside this directory, a proof replay requires no Mathlib download, compilation of the project or network connection after installing Lean. It reads the compressed file, checks the recorded byte count and SHA-256, compares the exported statements, then runs Nanoda and the default Lean kernel.
 
 ```sh
 python3 -B check_certificate.py ../BCC.ndjson.gz
