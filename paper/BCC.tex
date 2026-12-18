@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143E58}
+\definecolor{link}{HTML}{006C6A}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
+ pdftitle={Infinitude and asymptotic count of BCC primes},pdfauthor={Félix Doublet},
+ pdfsubject={Infinitude, a squarefree subfamily and the counting conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{BCC primes}}
+\fancyhead[R]{\small\color{ink}Jones and Zvonkin \enspace$\cdot$\enspace Conjectures 1 and 2}
+\fancyfoot[L]{\small\color{ink}Preprint \enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pthree}{\mathcal P_3}
+\newcommand{\Pone}{\mathcal P_1}
+\newcommand{\Cplus}{\mathfrak C_+}
+\newcommand{\Ctwin}{\mathfrak C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\lw}{\Lambda_w}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pband}{\mathcal B}
+\newcommand{\bd}{\mathcal D}
+\newcommand{\fml}[1]{\texttt{\small #1}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{proposition}[theorem]{Proposition}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title{Infinitude and asymptotic count of BCC primes}
+\author{Félix Doublet}
+\date{December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Infinitude and asymptotic count of BCC primes}\\[7pt]
+{\large Félix Doublet}\enspace{\small\color{ink}Project initiator and publisher}\\[3pt]
+{\small\itshape Mathematical development and manuscript by OpenAI Codex (GPT-6)}
+\end{center}
+\begin{abstract}
+A BCC prime is a prime \(p\) for which every prime divisor of \(p+2\)
+is congruent to \(3\) modulo \(4\). We apply a cofactor estimate of
+Hughes to prove infinitude and the asymptotic formula conjectured
+by Jones and Zvonkin. The proof of infinitude selects a squarefree
+subfamily with a fixed number of factors. To count all BCC primes we
+weight factorizations by the first occupied prime intervals and evaluate
+a sieve model by separating the largest prime factor. The Lean
+formalization covers the infinitude theorem and the cofactor estimate.
+We give a separate written proof of the asymptotic from this estimate.
+\end{abstract}
+
+\noindent
+Bujalance, Cirre and Conder's condition arose in the study of pseudo-real
+Riemann surfaces \cite{JZ}. Both \(5\) and \(7\) qualify, via \(7\) and
+\(3^2\) respectively, while \(2\) fails. Let \(A(x)\) count BCC primes up to \(x\).
+
+\begin{theorem}[Infinitude]\label{thm:inf}
+There are infinitely many BCC primes. In fact, there are an integer
+\(k\ge2\) and a constant \(d>0\) such that for every sufficiently large
+\(x\), at least \(d x/(\log x)^2\) of the primes \(x<p\le 2x\) are BCC
+primes with \(p+2\) squarefree and having exactly \(k\) prime divisors.
+\end{theorem}
+
+\noindent
+For \(j=1,3\) put \(\mathcal P_j=\{q\text{ prime}:q\equiv j\pmod 4\}\).
+Write \(g(n)\) for the indicator that every prime divisor of \(n\)
+lies in \(\Pthree\). In particular \(g(1)=1\), and \(g\) is completely
+multiplicative. Put \(G(X)=\sum_{1\le n\le X}g(n)\). Define
+\[
+ c=\frac{\sqrt{2}}{\pi}\prod_{q\in\Pthree}(1-q^{-2})^{-1/2},
+ \qquad \Cplus=\prod_{q\in\Pone}\left(1-\frac1{(q-1)^2}\right).
+\]
+Both products converge absolutely to positive numbers.
+\begin{theorem}[Counting formula]\label{thm:main}
+For every \(0<\eps<1/4\), as \(x\to\infty\),
+\begin{equation}\label{eq:main}
+ A(x)=2c\,\Cplus\int_2^x\frac{dt}{(\log t)^{3/2}}
+ +O_\eps\!\left(\frac{x}{(\log x)^{7/4-\eps}}\right).
+\end{equation}
+\end{theorem}
+
+These conclusions address Conjectures 1 and 2 of \cite{JZ}, respectively.
+The leading coefficient in \eqref{eq:main} is the product in their
+equation (29). Its numerical value begins \(0.8981751980397\ldots\).
+Section~\ref{sec:constant} explains a discrepancy with their equation (30).
+
+\paragraph{The role of averaging.}
+The second cofactor estimate of Hughes \cite[Theorem 12]{H} lets us
+compare primes with a sieve model after averaging over products
+from separated prime intervals. A fixed set of intervals gives order
+\(x/(\log x)^2\). To recover the extra factor \(\sqrt{\log x}\), we
+must allow many factorizations and control their multiplicity.
+Sections~\ref{sec:comparison} and~\ref{sec:eval} carry this out.
+Section~\ref{sec:formal} gives the proof dependencies
+and verification of Theorem~\ref{thm:inf} and Proposition~\ref{prop:transfer}.
+
+
+
+\paragraph{Notation.} For \(w\ge2\) define the normalized sieve weight
+\[
+ D_w=\prod_{r\le w}\frac r{r-1},\qquad
+ \lw(n)=D_w\,\ind_{\gcd(n,\prod_{r\le w}r)=1}.
+\]
+Here and below \(r\) in a prime product or prime sum denotes a prime.
+We write \(\Lambda\) for the von Mangoldt function and \(L=\log x\).
+
+\newpage
+\sect{The cofactor estimate}\label{sec:transfer}
+\begin{proposition}[Cofactor estimate]\label{prop:transfer}
+Given \(A>0\), there is \(B\in\mathbb R\) with the following property.
+Fix \(b_0\ge2\), \(0<\theta<1/2\), and
+\(0<\kappa<\min(\theta,(1-2\theta)/3)\). There is an integer \(K\ge1\)
+such that for every sufficiently large \(x\), writing \(L=\log x\), the
+following holds. Form intervals of primes
+\[
+ v_j=L^\kappa(8b_0)^j,\qquad
+ \Pband_j=(e^{v_j},e^{b_0v_j}]\cap\Pthree
+ \quad (j\ge0,\ b_0v_j\le L^\theta).
+\]
+For any set \(T\) of \(K\) such indices let
+\(\mathcal A_T=\{\prod_{j\in T}q_j:q_j\in\Pband_j\}\).
+For \(\max(2,L^B)\le w\le\exp(L^{1-\kappa})\) and any real \(|\gamma(h)|\le1\),
+\begin{equation}\label{eq:cofactor}
+ \left|\sum_{1\le h\le \lfloor2x\rfloor+2}\gamma(h)
+ \sum_{\substack{a\in\mathcal A_T\\x<ah-2\le2x}}
+       \big(\Lambda(ah-2)-\lw(ah-2)\big)\right|
+ \ll xL^{-A}.
+\end{equation}
+The bound is uniform in \(T,w,\gamma\).
+\end{proposition}
+
+This specializes the second display of \cite[Theorem 12]{H}.
+We use the quantifier order of the formal statement \(\texttt{ThmCof.Std2Body}\).
+In particular \(B\) there depends only on \(A\).
+Take \(\nu=2\), and take \(\xi(q)=\ind_{q\in\Pthree}\) in the sum over
+products from unrestricted prime intervals. The intervals are disjoint,
+so every product identifies a unique ordered tuple. Its multiplicative
+weight \(\prod_{q\mid a}\xi(q)\) retains exactly the tuples in
+\(\mathcal A_T\). Multiply each inner sum by \(\gamma(h)\) and apply the
+triangle inequality to the outer sum. The resulting statement
+\eqref{eq:cofactor} has a separate Lean formulation
+\(\texttt{BCC.Transfer.Estimate}\) using Mathlib alone.
+
+
+\sect{A uniform sieve for a prime cofactor}\label{sec:sieve}
+Fix any \(b\ge1\), set \(w=L^b\), \(y=\exp(\sqrt L)\), and define, for odd
+positive \(m\),
+\begin{align}
+ T_w(m)&=D_w\prod_{\substack{2<r\le w\\r\nmid m}}
+                 \left(1-\frac1{r-1}\right) \nonumber\\
+ &=2\Ctwin(w)\prod_{\substack{2<r\le w\\r\mid m}}\frac{r-1}{r-2},
+ \qquad \Ctwin(w)=\prod_{2<r\le w}\left(1-\frac1{(r-1)^2}\right).
+ \label{eq:tw}
+\end{align}
+In particular \(0<T_w(m)\le D_w\ll\log w\) by Mertens' product theorem.
+
+\begin{lemma}\label{lem:sieve}
+For \(y\le U<V\le 3x\), odd \(m\ge1\) and every fixed \(A>0\),
+uniformly in \(U,V,m\),
+\[
+ \sum_{\substack{U<q\le V\\ q\in\Pthree}}\lw(mq-2)
+ =T_w(m)\,\#\{q\in\Pthree:U<q\le V\}+O_{A,b}(V L^{-A}).
+\]
+\end{lemma}
+\begin{proof}
+All \(q\) in the sum exceed \(w\) for large \(x\), and \(mq-2\) is odd.
+Primes \(r>2\) dividing \(m\) cannot divide \(mq-2\). For each
+\(r\in\mathcal R=\{r:2<r\le w,\ r\nmid m\}\) one must exclude the single
+unit class \(q\equiv2m^{-1}\pmod r\). For squarefree \(d\) supported on
+\(\mathcal R\), the simultaneous excluded conditions together with
+\(q\equiv3\pmod4\) give one reduced class modulo \(4d\). Its expected count is
+\((\pi(V)-\pi(U))/(2\varphi(d))\), since \(\varphi(4d)=2\varphi(d)\). Here \(d=1\) just specifies \(3\bmod4\).
+
+Let \(R=2\lceil\log L\rceil\). The even and odd Bonferroni sums through
+orders \(R\) and \(R+1\) respectively bound the sifted count from above
+and below. Each modulus occurs at most once in each sum and
+\[
+ 4d\le 4w^{R+1}=\exp(O_b((\log L)^2))\le y^{1/3}.
+\]
+At each endpoint \(Z=U,V\), use Bombieri--Vinogradov
+\cite[(1.2)]{BV} in the form
+\[
+ \sum_{k\le Z^{1/3}}\max_{(a,k)=1}
+ \left|\pi(Z;k,a)-\frac{\pi(Z)}{\varphi(k)}\right|
+ \ll_H Z(\log Z)^{-H}.
+\]
+The total error is \(O_{A,b}(VL^{-A-2})\) before normalization, by
+\(\log Z\ge\sqrt L\) and \(H=2A+6\).
+
+
+In the main term, replacing either truncation by the full product costs at most
+\[
+ V\sum_{j>R}\frac{S^j}{j!}\ll_{A,b}VL^{-A-2},
+ \qquad S=\sum_{r\in\mathcal R}\frac1{r-1}=O_b(1+\log\log L).
+\]
+Indeed the ratio after \(R\) is \(o(1)\) and \((eS/R)^R\) beats every
+fixed inverse power of \(L\). The full product is
+\(\prod_{r\in\mathcal R}(1-1/(r-1))\). The same progression bound for
+\(k=4\) replaces \((\pi(V)-\pi(U))/2\) by the actual count in \(\Pthree\).
+Multiply by \(D_w\ll_b\log L\) to finish.
+\end{proof}
+
+\sect{A fixed number of prime factors}\label{sec:direct}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inf}]
+We refine \cite[Corollary 13]{H} by imposing \(3\bmod4\) on all factors.
+
+Take \(b_0=2,\ \theta=1/4,\ \kappa=1/10,\ A=2\) in
+Proposition~\ref{prop:transfer}. Indeed \(1/10<\min(1/4,(1-2/4)/3)\).
+Take the first \(K\) bands, which exist eventually, and set
+\(w=L^{\max(1,B)}\). Write \(t_i=16^i L^{1/10}\) for \(0\le i<K\)
+and let \(\mathcal A\) consist of the products \(a=\prod_i q_i\),
+where \(q_i\in\Pthree\) and \(e^{t_i}<q_i\le e^{2t_i}\).
+Take \(\gamma(h)=\ind_{h\in\Pthree}\). By \eqref{eq:cofactor} the sums of \(\Lambda(ah-2)\) and
+\(\lw(ah-2)\) over \(a\in\mathcal A,\ h\in\Pthree,\ x<ah-2\le2x\)
+differ by \(O(xL^{-2})\).
+
+For fixed \(K\), \(a\le\exp(O_K(L^{1/10}))=x^{o(1)}\), and each \(q_i>w\).
+In Lemma~\ref{lem:sieve} take \(m=a\), \(U=(x+2)/a\), \(V=(2x+2)/a\).
+Here \(T_w(a)=2\Ctwin(w)\). The prime number theorem for \(3\bmod4\)
+gives \((1+o(1))x/(2aL)\) cofactor primes uniformly, since \(V/U\to2\)
+and \(\log U\sim L\) uniformly. Thus, with \(\Ctwin=\lim_{w\to\infty}\Ctwin(w)>0\), the inner model sum is
+\((\Ctwin+o(1))x/(aL)\). The total harmonic mass is
+\[
+ \sum_{a\in\mathcal A}\frac1a
+ =\prod_{i=0}^{K-1}\sum_{\substack{e^{t_i}<q\le e^{2t_i}\\q\in\Pthree}}\frac1q
+ =\left(\tfrac12\log 2+o(1)\right)^K
+\]
+by Mertens' theorem in progressions \cite{W}. It is crucial that \(K\) is fixed.
+
+There are \(O(\sqrt x\log x)\) proper prime powers up to \(2x\).
+For each one and each \(a\) there is at most one \(h\), and
+\(\#\mathcal A\le x^{o(1)}\). Their total von Mangoldt weight is therefore
+\(O(x^{1/2+o(1)}\log^2 x)=o(x/L)\). Removing them
+leaves a sum over primes. Each surviving \(p\) has weight
+\(\log p=L+O(1)\) and is counted exactly once. Indeed
+\(h>\sqrt{2x+2}\) eventually, so \(h\) is uniquely determined, and the
+distinct smaller factors are ordered by their bands.
+In particular \(p+2=ah\) is squarefree with \(k=K+1\) prime divisors,
+all in \(\Pthree\). The number of primes represented is therefore
+\[
+ \left(\Ctwin\left(\tfrac12\log2\right)^K+o(1)\right)\frac{x}{L^2}.
+\]
+This proves the lower bound, and hence infinitude.
+\end{proof}
+
+\paragraph{Why the cofactor estimate matters.}
+For one fixed \(a\), requiring primality of both \(h\) and \(ah-2\)
+would ask for a prime pair. Hughes's estimate, from which
+Proposition~\ref{prop:transfer} follows, takes the absolute value
+\emph{after} summing over \(a\) and \emph{before} summing over \(h\). This lets us restrict
+\(h\) to primes in the required class while keeping the average over
+\(a\). The argument gives no prescribed value of \(k\).
+
+\newpage
+\sect{Comparison for the full counting function}\label{sec:comparison}
+
+We now prove the estimate that connects the cofactor method to
+Theorem~\ref{thm:main}. Write
+\(\Theta_g(x)=\sum_{p\le x}(\log p)g(p+2)\), with \(p\) prime.
+
+\begin{lemma}\label{lem:compare}
+For \(0<\eps<1/4\) there is a fixed \(b\ge1\) such that, with \(w=L^b\),
+\begin{equation}\label{eq:h}
+ \Theta_g(x)=\sum_{1\le n\le x}\lw(n)g(n+2)+O_\eps(xL^{-3/4+\eps}).
+\end{equation}
+\end{lemma}
+
+The same comparison follows from \cite[Theorems 3 and 7]{H}, taking
+\(F=f=g\) with harmonic prime density \(1/2\). We give a direct derivation from Proposition~\ref{prop:transfer}
+so that only one analytic comparison is needed.
+
+\begin{proof}
+Choose admissible \(b_0,\theta,\kappa\) so that
+\begin{equation}\label{eq:rho}
+ \rho=\frac{(\theta-\kappa)\log b_0}{2\log(8b_0)}>
+ \frac14-\frac{\eps}{2}.
+\end{equation}
+This is possible by taking \(\theta\) close enough to \(1/2\) from below,
+then \(\kappa\) sufficiently small and positive, then \(b_0\) sufficiently
+large. Use \(A=2\) in Proposition~\ref{prop:transfer} and set
+\(b=\max(1,B)\).
+
+Work first on \(y<n\le2y\), with \(\sqrt x\le y\le x\). Write
+\(\ell=\log y\). Make the bands of Proposition~\ref{prop:transfer} at
+scale \(y\), so \(v_j=\ell^\kappa(8b_0)^j\), and keep the single weight
+\(w=L^b\) throughout. It is admissible, because
+\(\ell^B\le w\le(2\ell)^b\le\exp(\ell^{1-\kappa})\) eventually.
+The number \(J\) of bands and their harmonic mass satisfy
+\begin{align}
+ J&=\frac{(\theta-\kappa)\log\ell}{\log(8b_0)}+O(1),\nonumber\\
+ \sum_{j<J}\sum_{q\in\Pband_j}\frac1q&=\rho\log\ell+o(\log\ell).
+ \label{eq:mass}
+\end{align}
+Indeed Mertens' theorem in progressions \cite{W} gives
+\(\sum_{q\le z,\,q\in\mathcal P_i}1/q
+=\frac12\log\log z+C_i+o(1)\) for \(i=1,3\).
+Each band contributes \(\frac12\log b_0+o(1)\) uniformly since
+\(v_j\ge\ell^\kappa\).
+
+\paragraph{Selecting the first occupied bands.}
+Let \(r_j(m)\) count the distinct prime divisors of \(m\) in \(\Pband_j\).
+A band is occupied if \(r_j(m)>0\). For each \(K\)-subset \(T\) of
+\(\{0,\ldots,J-1\}\) use the weight
+\[
+ \gamma_T(h)=g(h)
+ \prod_{\substack{0\le j<\max T\\j\notin T}}\ind_{r_j(h)=0}
+ \prod_{i\in T}\frac1{1+r_i(h)}.
+\]
+Set \(\gamma_T(0)=0\). For \(m=n+2\), let \(W(m)\) be the sum of \(\gamma_T(h)\) over all
+representations \(m=ah,\ a\in\mathcal A_T\) and all \(T\).
+For any nonzero term, \(g(m)=1\), and \(T\) consists of the first \(K\)
+occupied bands. Indeed primes in a skipped band still divide \(h\).
+If \(g(m)=1\) and at least \(K\) bands are occupied, take this \(T\).
+In band \(i\in T\) put \(s_i=r_i(m)\) and let \(d_i\) count those
+\(s_i\) primes whose squares divide \(m\). Extracting a prime of
+multiplicity one gives weight \(1/s_i\), while extracting a repeated
+prime gives \(1/(s_i+1)\). The choices are independent across bands, so
+\[
+ W(m)=\prod_{i\in T}\left(\frac{s_i-d_i}{s_i}+\frac{d_i}{s_i+1}\right)
+      =\prod_{i\in T}\left(1-\frac{d_i}{s_i(s_i+1)}\right).
+\]
+In all other cases \(W(m)=0\). Thus \(0\le W(m)\le g(m)\), with equality
+on the right unless fewer than \(K\) bands are occupied or the square
+of some band prime divides \(m\).
+
+By \eqref{eq:cofactor}, summing over the \(O(J^K)\) possible sets gives
+\begin{equation}\label{eq:W}
+ \left|\sum_{y<n\le2y}(\Lambda(n)-\lw(n))W(n+2)\right|
+ \ll J^K y\ell^{-2}.
+\end{equation}
+There are \(O(y\exp(-\ell^\kappa))\) values of \(m\le2y+2\)
+divisible by a square of a band prime, by summing \((2y+2)/j^2\)
+over integers \(j>\exp(\ell^\kappa)\). Their total cost is negligible
+as \(\Lambda(n)+\lw(n)\ll_b\ell\) here.
+
+\paragraph{Fewer than \(K\) occupied bands.}
+For these exceptions fix a set \(S\) of at most \(K-1\) indices that
+contains the occupied bands. There are \(O(J^{K-1})\) choices. Take
+\[
+ R=2\lceil20\log\ell\rceil,\quad z=y^{1/(4R)},\qquad u\in\{w,z\}.
+\]
+Eventually \(w<z\), and all band primes are below \(z\), since
+\(\ell^\theta=o(\ell/R)\). For each prime \(r\le z\) impose the
+following exclusions on \(n\bmod r\).
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item \(0\) if \(r\le u\),
+\item \(-2\) if \(r\in\Pone\) or \(r\in\Pband_j\) for \(j\notin S\).
+\end{itemize}
+Let \(\nu_r\) be their number. At \(r=2\) only \(0\) is forbidden.
+At odd primes the two residues are distinct. For \(u=w\), every
+exception contributing to the model survives. For \(u=z\), every
+exception with \(n\) prime survives.
+
+The number of surviving \(n\) in \((y,2y]\) is at most
+\begin{equation}\label{eq:simple}
+ y\prod_{r\le z}(1-\nu_r/r)+O(y\ell^{-10}).
+\end{equation}
+For clarity, apply the even Bonferroni upper bound of order \(R\).
+The simultaneous conditions for a squarefree product \(d\) of \(j\le R\)
+primes occupy \(\prod_{r\mid d}\nu_r\le 2^R\) classes modulo \(d\).
+Thus the total rounding error is \(O(2^Rz^R)=O(2^R y^{1/4})\).
+Also \(\sum_{r\le z}\nu_r/r\le3\log\ell\) eventually, so the tail of
+the main product is bounded by
+\[
+ \sum_{j>R}\frac{(3\log\ell)^j}{j!}
+ \ll (3e\log\ell/R)^R\ll\ell^{-10}.
+\]
+
+When two residues are excluded one has
+\(1-2/r\le(1-1/r)^2\). Hence by Mertens' theorem and
+\eqref{eq:mass}, uniformly in \(S\),
+\begin{align*}
+ \prod_{r\le z}(1-\nu_r/r)
+ &\le\prod_{r\le u}(1-1/r)
+       \prod_{\substack{r\le z\\r\in\Pone}}(1-1/r)
+       \prod_{j\notin S}\prod_{r\in\Pband_j}(1-1/r)\\
+ &\ll \frac{\ell^{-\rho+o(1)}}{\log u\,\sqrt{\log z}} .
+\end{align*}
+Removing the at most \(K-1\) bands costs a bounded factor by their
+uniform harmonic mass. For \(u=w\) multiply \eqref{eq:simple} by
+\(D_w\ll\log w\). For \(u=z\) multiply it by \(\log(2y)\), and handle
+higher prime powers separately at cost \(O(\sqrt y\,\ell^2)\).
+For \(u=z\) this contributes the additional ratio
+\(\log(2y)/\log z=O(R)\). For \(u=w\) the factor \(D_w/\log w\)
+is bounded. Since \(\log z=\ell/(4R)\), both estimates, even after
+summing over \(S\), are \(O(y\ell^{-1/2-\rho+o(1)})\). The powers of \(\log\ell\) from
+\(R\) and \(J\) are absorbed in \(\ell^{o(1)}\).
+
+Together with \eqref{eq:rho} and \eqref{eq:W} this bounds the discrepancy
+with \(g(n+2)\) by \(O_\eps(y\ell^{-3/4+\eps})\).
+Sum over \(y=x/2,x/4,\ldots\) while \(y\ge\sqrt x\). The errors form
+a geometrically bounded sum because \(\ell\ge L/2\). The remaining
+\(n\le2\sqrt x\) cost \(O(\sqrt x L)\), and the total contribution of
+higher prime powers is \(O(\sqrt x L^2)\). This proves \eqref{eq:h}.
+\end{proof}
+
+\newpage
+\sect{Evaluation of the model}\label{sec:eval}
+With \(b\) from Lemma~\ref{lem:compare}, take \(w=L^b,\ y=\exp(\sqrt L)\)
+and \(X=x+2\). Write \(P^+(N)\) for the largest prime factor, with
+\(P^+(1)=1\). On setting \(N=n+2\), we may ignore \(N\le X\) with
+\(P^+(N)\le y\). Indeed, Rankin's bound with \(\sigma=1-1/\log y\) gives
+\[
+ \#\{N\le X:P^+(N)\le y\}
+ \le X^\sigma \prod_{r\le y}(1-r^{-\sigma})^{-1}
+ \ll X e^{-\sqrt L}(\log y)^{O(1)}.
+\]
+For this product, \(r^{-\sigma}\le e/r\) and \(\sigma\ge3/4\) eventually,
+so the first-order terms sum to \(O(\log\log y)\) and the higher orders are
+bounded. Also discard integers whose largest prime factor \(q>y\) occurs at least twice,
+at a cost of at most \(\sum_{j>y}X/j^2\ll X/y\) integers.
+These two exceptional sets have negligible total weight for either \(\lw\)
+or \(T_w\).
+
+Every remaining \(N\) with \(g(N)=1\) is uniquely \(mq\) with \(g(m)=1\),
+\(q\in\Pthree\) and
+\[
+ U_m=\max(y,P^+(m))<q\le V_m=X/m .
+\]
+Conversely, each such pair gives exactly one remaining integer.
+
+Apply Lemma~\ref{lem:sieve} for every \(m\le X/y\) with \(g(m)=1\) and
+\(U_m<V_m\). The errors for \(A=4\) sum to
+\(O_b(XL^{-4}\sum_{m\le X}1/m)=O_b(xL^{-3})\). Since \(q>w\), we have
+\(T_w(m)=T_w(mq)\). Reassembling and restoring the exceptions gives
+\begin{equation}\label{eq:reassemble}
+ \sum_{1\le n\le x}\lw(n)g(n+2)
+ =\sum_{\substack{N\le X\\g(N)=1}}T_w(N)+O_b(xL^{-3}).
+\end{equation}
+The endpoints \(N=1,2\) cost at most \(2D_w\).
+
+For squarefree \(d\) supported on \(\Pthree\) let
+\(b_d=\prod_{r\mid d}1/(r-2)\), with \(b_1=1\). In sums over \(d\) below
+this support is implicit. Expand the divisor product in \eqref{eq:tw}.
+Since \(g(dk)=g(k)\) for these \(d\), including when \(d\) and \(k\) have
+common divisors, the main sum in \eqref{eq:reassemble} is exactly
+\begin{equation}\label{eq:expand}
+ 2\Ctwin(w)\sum_{\substack{d\le X\\P^+(d)\le w}} b_d\,G(X/d).
+\end{equation}
+
+
+\begin{lemma}\label{lem:g}
+For \(X\ge 3\) one has \(G(X)=cX/\sqrt{\log X}+O(X/\log X)\).
+\end{lemma}
+\begin{proof}
+The fixed-modulus prime number theorem for \(3\bmod4\), with the higher
+prime powers bounded trivially, gives
+\[
+ \Psi_3(z):=\sum_{\substack{q^k\le z\\q\in\Pthree,\,k\ge1}}\log q
+ =z/2+O\big(z/\log^2(2z)\big)\qquad(z\ge1).
+\]
+Complete multiplicativity and \(\log n=\sum_{d\mid n}\Lambda(d)\) give
+\[
+ G(X)\log X
+ =\int_1^X \frac{G(t)}t\,dt+\sum_{m\le X}g(m)\Psi_3(X/m)
+ =\frac X2\sum_{m\le X}\frac{g(m)}m+O(X).
+\]
+Here \(G(t)\le t\), and
+\(\sum_{m\le X}1/(m\log^2(2X/m))=O(1)\) by grouping \(X/m\) dyadically.
+Let \(F(u)=e^{-u}G(e^u)\), \(J(u)=\int_0^u F(v)\,dv\).
+Partial summation gives \(uF(u)=\tfrac12 J(u)+O(1)\), since \(F\le1\).
+Thus \((J(u)/\sqrt u)'=O(u^{-3/2})\) almost everywhere for \(u\ge1\).
+Local absolute continuity and integration to infinity give
+\(J(u)=c_0\sqrt u+O(1)\), whence \(F(u)=c_0/(2\sqrt u)+O(1/u)\).
+
+We include a derivation of the constant of \cite[Theorem 2]{JZ}.
+Put \(H(s)=\sum_{n\ge1}g(n)n^{-s}\).
+Euler products give
+\[
+ H(s)^2=\frac{(1-2^{-s})\zeta(s)}{L(s,\chi_4)}\,H(2s)
+ \qquad (s>1),
+\]
+where \(\chi_4\) is the nonprincipal character modulo \(4\).
+Thus \((s-1)H(s)^2\to 2H(2)/\pi\) as \(s\downarrow1\).
+On the other hand
+\(H(s)=s\int_0^\infty e^{-(s-1)u}F(u)\,du\). Inserting the estimate
+for \(F\) on \(u\ge1\) gives
+\(\sqrt{s-1}\,H(s)\to\sqrt{\pi}\,c_0/2\), since the integral of the
+error is \(O(1+|\log(s-1)|)\). Hence \(c_0/2=c\).
+\end{proof}
+
+Since
+\[
+ \sum_d\frac{b_d}{\sqrt d}
+ =\prod_{r\in\Pthree}\left(1+\frac1{\sqrt r\,(r-2)}\right)<\infty,
+\]
+the terms \(d>\sqrt X\) of \eqref{eq:expand} contribute \(O(X^{3/4})\)
+by \(G(t)\le t\). For smaller \(d\), Lemma~\ref{lem:g} and the mean value
+theorem give, uniformly,
+\[
+ G(X/d)=\frac{c X}{d\sqrt{\log X}}
+  +O\left(\frac X{d\log X}+\frac{X\log d}{d(\log X)^{3/2}}\right).
+\]
+The errors sum with weights \(b_d\) to \(O(X/\log X)\). Extending the
+leading sum to all \(d\) with \(P^+(d)\le w\) costs \(O(X^{3/4})\).
+The local factors now cancel exactly at each \(r\in\Pthree\), since
+\[
+ \left(1-\frac1{(r-1)^2}\right)\left(1+\frac1{r(r-2)}\right)=1.
+\]
+Only \(2\prod_{r\le w,\, r\in\Pone}(1-(r-1)^{-2})=2\Cplus+O(1/w)\)
+remains. Since \(w\ge L\), \eqref{eq:reassemble} and \eqref{eq:h} yield
+\[
+ \Theta_g(x)=2c\Cplus\,x L^{-1/2}+O_\eps(xL^{-3/4+\eps}).
+\]
+Partial summation now gives
+\[
+ A(x)=\frac{\Theta_g(x)}{L}+\int_2^x\frac{\Theta_g(t)}{t\log^2t}\,dt
+     =2c\Cplus\,x L^{-3/2}+O_\eps(xL^{-7/4+\eps}).
+\]
+Indeed the integral is \(O(xL^{-5/2})\), as one sees by splitting at
+\(\sqrt{x}\). The same split after one integration by parts gives
+\[
+ \int_2^x\frac{dt}{(\log t)^{3/2}}=xL^{-3/2}+O(xL^{-5/2}).
+\]
+This proves Theorem~\ref{thm:main}. \hfill\(\square\)
+
+
+\paragraph{The constant and the shift.}
+One can read the cancellation above directly from the local conditions.
+Among the \(N\) with \(g(N)=1\), the fraction divisible by a fixed
+\(r\in\Pthree\) is \(G(X/r)/G(X)\to1/r\). For these \(N\), the
+condition \(r\nmid N-2\) holds automatically, which accounts for the
+extra divisor factor in \eqref{eq:tw}. No such \(N\) is divisible by
+a prime \(r\in\Pone\), so at those primes the correction survives.
+At \(2\) the shift preserves oddness. The absolutely convergent
+expansion \eqref{eq:expand} justifies taking all these local conditions
+together.
+
+\newpage
+\sect{Verification of the analytic input}\label{sec:formal}
+
+We give the proof dependencies of Proposition~\ref{prop:transfer} and
+describe the extra estimates used to close them. The accompanying source
+is the detailed proof of this proposition. The starting point is Hughes's
+formalization \cite{H}, in which the second cofactor bound is
+\(\texttt{ThmCof.Std2Body}\). The four analytic hypotheses in its original
+assembly are \(\texttt{FordZeta}\), \(\texttt{KhaleZF}\),
+\(\texttt{FordHurwitz}\) and \(\texttt{SWIK}\). We supply the estimates
+needed later in the proof directly. In particular we need no claim
+about the sharp numerical constants in the first three hypotheses.
+
+\paragraph{Nonvanishing and a logarithm.}
+We use the compact formalization of Alpöge's proof \cite{GRH}, specifically
+\(\texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}\). For every Dirichlet
+character \(\chi\bmod q\), \(q\ge1\), this gives \(L(s,\chi)\ne0\) for
+\(\Re s>1/2\), except at \(s=1\) for a principal character.
+Suppose \(X\ge100,\ q\le X,\ |t|\le2X\), and either \(\chi\) is nonprincipal
+or \(|t|\ge3\). The disk of radius \(7/5\) about \(z_0=2+it\) lies in
+that half-plane and avoids any pole. There is an analytic logarithm \(f\)
+of \(L(s,\chi)\) there. Put \(F(s)=f(s)-f(z_0)\).
+
+An elementary growth estimate gives \(|L(s,\chi)|\le X^3\) on the disk.
+For nonprincipal characters one uses bounded partial character sums. For
+principal characters one uses the product of \(\zeta(s)\) with the missing
+Euler factors and a one-term Euler--Maclaurin bound for \(\zeta\).
+On the smaller disk of radius \(19/20\), absolute convergence gives
+\(|L(s,\chi)|\le21\), and at the centre \(|1/L(z_0,\chi)|\le2\).
+These bounds control \(\Re F\). Borel--Carathéodory at the centre gives
+\(|F|\ll1\) on radius \(9/10\) and \(|F|\ll\log X\) on radius \(27/20\).
+For \(|u|\le11/10\) between the smaller and larger radii, apply the maximum
+principle to \(F(z_0+z)F(z_0+u^2/z)\) on the intervening annulus.
+On either boundary one argument is in the smaller disk and the other in
+the larger one, since \((11/10)^2\le(9/10)(27/20)\).
+At \(z=u\) this bounds \(F(z_0+u)^2\). Including the inner disk, the
+formal estimate is
+\begin{equation}\label{eq:local}
+ |F(z_0+u)|\le 2000\sqrt{\log X}\qquad (|u|\le11/10).
+\end{equation}
+
+\paragraph{Two contour estimates.}
+For \(q=1\), \eqref{eq:local} bounds
+\(|\zeta(\sigma+it)|\) by \(2\exp(2000\sqrt{\log X})\)
+when \(3\le |t|\le2X\) and \(|\sigma-2|\le11/10\).
+For each fixed \(0<\eta\le1/400\) this is eventually at most
+\[
+ 82(2X)^{4.45\eta^{3/2}}\log(2X+2).
+\]
+The contour in Hughes's large-frequency argument has
+\(1-\eta\le\sigma\le1+\eta/4\). The frequency \(X\) there exceeds
+\(N^{1/3}\), with \(N\ge x^\delta\) for fixed \(\delta>0\). Consequently
+we can raise the threshold for \(x\) to use the estimate uniformly.
+The contour shift and the small-frequency bound then give
+\(\texttt{ArcsZS.ZBody}\).
+
+For the reciprocal, put
+\[
+ \Delta=\frac{1}{4\big(10.5\log(q+2)+61.5(\log(3X))^{2/3}
+                                  (\log\log(3X))^{1/3}\big)} .
+\]
+For \(q\le(\log X)^A\), fixed \(A>0\), one has
+\(0<\Delta\le1/40\) and \(\Delta\sqrt{\log X}\le1\) for large \(X\).
+The disk of radius \(1/10\) about \(a=1+\Delta+it\) lies in the range
+of \eqref{eq:local}. Borel--Carathéodory applied there to \(F-F(a)\)
+bounds the variation at distance at most \(2\Delta\) by
+\(O(\Delta\sqrt{\log X})=O(1)\). Since
+\(|1/L(a,\chi)|\le1+1/\Delta\), we obtain
+\[
+ |1/L(\sigma+it,\chi)|\ll_A(\log X)^5,\qquad \sigma\ge1-\Delta .
+\]
+For \(\sigma>1+\Delta\) the absolutely convergent series suffices.
+The same height restriction as in \eqref{eq:local} applies, so for
+nonprincipal characters this includes \(t=0\).
+
+\paragraph{Möbius sums and the cofactor theorem.}
+The reciprocal bound and the existing contour estimates for the
+principal character near the pole yield \(\texttt{ArcsMS.MuPNT}\).
+For nonprincipal characters use the smoothed Perron argument also at
+height zero. It gives
+\(\left|\sum_{n\le X}\mu(n)\chi(n)\right|\ll_A X(\log X)^{-2A}\)
+for \(q\le(\log X)^{2A}\) and large \(X\).
+For \(q>(\log X)^{2A}\) the trivial bound \(X\) suffices for a bound
+\(\ll_A\sqrt q\,X(\log X)^{-A}\). Increasing the constant covers bounded
+\(X\ge2\). Primitive characters of modulus \(q>2\) are nonprincipal,
+giving precisely \(\texttt{SWIK}\). The remaining steps of Hughes's
+Mellin argument yield \(\texttt{ArcsMS.MsttBody}\).
+
+The files \fml{BCCEngine.lean} and \fml{BCCComparison.lean} combine
+these three inputs with the major-arc estimates, the Type I and
+rough-number bounds and the cofactor proofs in \cite{H}. The result is
+the second estimate, with its own fixed \(K\), which is all that we use.
+The file \fml{BCCTransfer.lean} performs the specialization to
+\eqref{eq:cofactor}. In the proof of Theorem~\ref{thm:inf}, Lean only
+requires lower bounds for the sieve main term and the band masses.
+It obtains them via a lower sieve, the port of the Siegel--Walfisz
+theorem from GoldbachLean included in \cite{H}, and elementary
+Mangoldt sum estimates. Thus the formal proof of infinitude also
+avoids the written asymptotic calculations of Sections~\ref{sec:comparison}
+and~\ref{sec:eval}.
+
+\paragraph{Scope of verification.}
+The project uses Lean 4.35.0 with Mathlib at the revision shared by
+\cite{H,GRH}. Its three conclusions are as follows.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Lean declaration}&\textbf{Conclusion}\\
+\hline
+\texttt{OMA.solution}&Infinitude in Theorem~\ref{thm:inf}\\
+\texttt{BCC.squarefree\_lower\_bound}&Dyadic lower bound in Theorem~\ref{thm:inf}\\
+\texttt{BCC.band\_estimate}&Proposition~\ref{prop:transfer}\\
+\hline
+\end{tabular}
+\end{center}
+The first declaration has precisely the proposition
+\[
+ \big\{p\in\mathbb N:p\text{ prime},\
+   \forall q\in\operatorname{primeFactors}(p+2),\ q\bmod 4=3\big\}
+ \text{ is infinite}.
+\]
+The file \fml{BCCTarget.lean} elaborates it independently using
+Mathlib alone. The audit compares the two expressions and checks
+the transitive axiom dependencies. The only axioms used are
+\(\texttt{propext}\), \(\texttt{Classical.choice}\) and
+\(\texttt{Quot.sound}\).
+
+The verification script exports the definitions in a separate
+Mathlib environment. Their complete export matches the beginning of
+the proof export byte for byte. The checker compares the three
+theorem types and a second formulation of the infinitude claim,
+\texttt{BCC.exact\_target}, with those definitions before replaying
+the proof terms.
+Sections~\ref{sec:comparison}--\ref{sec:eval} and the numerical
+calculations in Section~\ref{sec:constant} lie outside the Lean proof.
+
+\paragraph{Reproduction.}
+Use the \href{https://github.com/FelixDou/bcc-primes}{\texttt{FelixDou/bcc-primes}}
+repository at \href{https://github.com/FelixDou/bcc-primes/tree/e5375e407a71ae5dff319145964d3ca4f54b7e18}
+{revision \texttt{e5375e407a71}}. From a clean checkout with
+the pinned Lean toolchain, run
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+python3 -B verify.py --jobs 4 --replay
+\end{quote}
+The second command checks the declarations, exports their dependencies
+and replays the export with Nanoda and the Lean kernel.
+
+\paragraph{Provenance and AI disclosure.}
+Félix Doublet initiated the project and directed publication. OpenAI
+Codex (GPT-6) selected the
+\href{https://lefttosolve.com/p/arxiv-2401.00270}{Left to Solve problem},
+developed the arguments, adapted the credited Lean sources, ran the
+verification and wrote the manuscript. The starting statement is
+credited to \texttt{@jarrettbranch}. The source distribution records
+the contributions from Hughes, GoldbachLean and the compact
+formalization of Alpöge's proof.
+
+
+
+\newpage
+\sect{The numerical value of the coefficient}\label{sec:constant}
+
+The product in \cite[(29)]{JZ} gives
+\[
+ \boxed{\quad 0.89817519803 < 2c\,\Cplus < 0.89817519804 .\quad}
+\]
+In particular the decimal \(0.8981751984\ldots\) printed in
+\cite[(30)]{JZ} differs from the exact expression. Even using the
+finite product through \(10^{10}\) printed on their p.~16, multiplying
+by twice their value of \(c\) in (18) gives \(0.89817519804157\ldots\).
+The conjecture as formulated by equations (28)--(29) is unaffected.
+
+Here is a reproducible way to enclose the product without enumerating
+large primes. For integer \(s\ge2\) write
+\(a_s=\sum_{q\in\Pone}q^{-s}\), \(b_s=\sum_{q\in\Pthree}q^{-s}\),
+\(Z(s)=(1-2^{-s})\zeta(s)\), and let \(\beta\) be the Dirichlet beta
+function. Taking logarithms gives
+\[
+ \log Z(s)=\sum_{k\ge1}\frac{a_{ks}+b_{ks}}k,\qquad
+ \log\beta(s)=\sum_{k\ge1}\frac{a_{ks}+(-1)^k b_{ks}}k.
+\]
+Truncate at \(ks\le M\) and solve downwards from \(s=M\). Since
+\(a_r+b_r\le4\cdot3^{-r}\) by integral comparison, each omitted tail
+is bounded in absolute value by \(6\cdot3^{-M-1}\).
+The coefficient follows from
+\[
+ \log\Cplus=-\sum_{s\ge2}\frac{2^s-2}{s}a_s,\qquad
+ \log\left(\frac{\pi^2 c^2}{2}\right)=\sum_{k\ge1}\frac{b_{2k}}{k}.
+\]
+The first identity uses
+\(1-(q-1)^{-2}=(1-2/q)/(1-1/q)^2\).
+By \(a_s\le6\cdot5^{-s}\), the first tail beyond \(M\) is at most
+\(10(2/5)^{M+1}\). The second, beyond \(2k\le M\), is at most
+\(5\cdot 3^{-2(\lfloor M/2\rfloor+1)}\).
+
+The file \fml{certify.py} uses \(M=350\) and integer intervals in units
+of \(2^{-720}\), rounding outwards. For the alternating series with
+terms \((1+dm)^{-s}\), \(d=1,2\), it takes 720 Euler differences.
+Indeed these terms are moments of \(t^d\) under the probability measure
+\((-\log t)^{s-1}dt/(s-1)!\) on \([0,1]\), so the Euler tail is at most
+\(2^{-720}\). These two series give \((1-2^{1-s})\zeta(s)\)
+and \(\beta(s)\), with \(4\beta(1)=\pi\). The program checks the Taylor
+arguments for \(\log(1+u)\) and \(\exp(u)\) satisfy \(|u|\le1/4\),
+and bounds both tails geometrically. The resulting enclosure begins
+\(2c\Cplus=0.89817519803970215363818\ldots\).
+
+As a separate check, a segmented sieve reproduces all ten values of
+\(A(10^j)\), \(1\le j\le10\), in \cite[Table 5]{JZ}.
+For example \(A(10^{10})=87\,545\,946\), of which \(68\,890\,111\)
+have a squarefree shift. The count is a check on the convention for
+multiplicities. No numerical data enter the proof of infinitude.
+
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{JZ}
+G.~A. Jones and A.~K. Zvonkin,
+\href{https://math.colgate.edu/~integers/z75/z75.pdf}
+{A number-theoretic problem concerning pseudo-real Riemann surfaces},
+\emph{Integers} \textbf{25} (2025), A75.
+See Definition 1 and Conjecture 1 on p.~2, Theorem 2 on p.~6 and
+Conjecture 2 on p.~16.
+\bibitem{H}
+S.~D. Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}
+{Two-point Chowla and multiplicative functions at shifted primes},
+arXiv:2612.15815v1 (2026), Theorems 3, 7 and 12, and Corollary 13.
+See the \href{https://github.com/scottdhughes/chowla-shifted-primes-lean/tree/v1.0.0}
+{Lean development, v1.0.0}.
+\bibitem{GRH}
+L.~Alp\"oge with Claude, \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}
+{The Generalized Riemann Hypothesis for Dirichlet L-functions, in Lean 4},
+compact edition, commit \texttt{72fead10} (2026). See also
+A.~V. Sutherland, \href{https://math.mit.edu/~drew/shortgrh/}
+{Independent verification files}, MIT (2026).
+\bibitem{BV}
+J.~Maynard,
+\href{https://arxiv.org/pdf/2006.06572\#page=2}
+{Primes in arithmetic progressions to large moduli I. Fixed residue classes},
+arXiv:2006.06572, equation (1.2), p.~2.
+\bibitem{W}
+K.~S. Williams,
+\href{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}
+{Mertens' theorem for arithmetic progressions},
+\emph{J. Number Theory} \textbf{6} (1974), 353--359, Theorem 1.
+\end{thebibliography}
+\end{document}
+

@@ -1,6 +1,6 @@
 # Infinitude and asymptotic count of BCC primes
 
-[Main declaration](src/BCCInfinitude.lean) · [Quantitative result](src/BCCQuantitative.lean) · [Check the statement](src/BCCTarget.lean) · [Review guide](REVIEW.md)
+[Paper](paper/BCC.pdf) · [LaTeX](paper/BCC.tex) · [Main declaration](src/BCCInfinitude.lean) · [Quantitative result](src/BCCQuantitative.lean) · [Check the statement](src/BCCTarget.lean) · [Review guide](REVIEW.md)
 
 Are there infinitely many primes `p` such that every prime divisor of `p+2` is congruent to 3 modulo 4? Jones and Zvonkin state this as [Conjecture 1, p. 2, INTEGERS 25 (2025), A75](https://math.colgate.edu/~integers/z75/z75.pdf#page=2). This is the High Impact problem [arxiv-2401.00270](https://lefttosolve.com/p/arxiv-2401.00270). Both 5 and 7 qualify. In particular, 7 qualifies through the repeated factor in 9. The prime 2 fails.
 
