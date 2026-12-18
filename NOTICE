@@ -11,7 +11,9 @@ https://creativecommons.org/licenses/by/4.0/
 
 Original statement credit @jarrettbranch in the Left to Solve statement
 at commit edb36c897a058b5c3e58d24f45a231d6799adeb7. See licenses/OMA-NOTICE
-and licenses/OMA-LICENSE.
+and licenses/OMA-LICENSE. The separate submitted reduction uses the desk's
+owner-credit convention. The source files in lts/ are excluded from the
+Lean 4.35 build.
 
 This project includes source files from the following works.
 
@@ -22,7 +24,7 @@ the Bombieri--Vinogradov library from GoldbachLean is credited to
 Steve Hubbard and its contributors. Its component notices are in
 deps/hughes/vendor/bv_goldbach/LICENSE and NOTICE. All files in
 deps/hughes/ are unmodified selections. Unneeded modules and ancillary
-files were omitted. Several files in src/ use
+files were omitted. Several files in src/ and the submitted lts/ step use
 modified portions of Hughes's code. File headers give the provenance,
 the changes and the relevant license. This includes the cofactor,
 per-tuple sieve, Mellin, contour and band arguments and their composition.

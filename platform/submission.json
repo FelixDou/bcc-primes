@@ -1,0 +1,10 @@
+{
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/315151",
+  "head": "55b96fa906d91ce763f4b096a8d320472814a77d",
+  "upstream_statement_revision": "43bdb127d2857c60f54d9f8c662b6d04f05f3b2c",
+  "upstream_statement_sha256": "f20de1d15a4b655a7a6d70ba49815a7335a09ca2214b4c61e2cdbe0d318ad901",
+  "sha256": {
+    "reductions/arxiv-2401.00270.R2.lean": "48fd73af071201ee389f4d2b45173648fa579c1a526471a3abf1b984de574b1a",
+    "proofs/arxiv-2401.00270.R2.H3.lean": "246621cd3ee43e4961e4376f6e24a8a62b7260b3007a1167eec8d7e38c1c383f"
+  }
+}

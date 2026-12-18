@@ -25,6 +25,8 @@ Lean 4.35.0 checked the proof. The [axiom report](evidence/full-audit.log) conta
 
 This is a standalone project. It proves the proposition specified by Left to Solve using additional libraries and makes no claim of acceptance by that platform. The [provenance and credits](NOTICE) identify the source materials.
 
+The [Left to Solve pull request](https://github.com/lefttosolve2/open-math-agents/pull/315151) contains a reduction and a proof of its third step. The [supplementary check](platform/README.md) compares the submitted statements and proves all three steps in the standalone project. See the [audit](evidence/reduction-audit.log).
+
 ### Check the certificate
 
 Use Python 3.9 or later and the official [Lean 4.35.0 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.35.0). Run all commands from this directory. Elan will select the pinned version. The scripts use only the Python standard library and the verification tools bundled in Lean's `bin` directory.

@@ -1,0 +1,21 @@
+SOURCE HASHES AND PINNED PROPOSITION MATCH
+SUBMITTED FILE HASHES MATCH
+H1, H2 AND H3 DEFINITIONS MATCH BYTE FOR BYTE
+REDUCTION AND BAND ARGUMENT MATCH AFTER DOCUMENTED RENAMINGS
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H1 and BCC.Platform.H1
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H2 and BCC.Platform.H2
+HYPOTHESIS MATCH BY RFL AND ALIGNED EXPRESSION OMA.R_arxiv_2401_00270_R2.H3 and BCC.Platform.H3
+BCC.Platform.matches1 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.matches2 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.matches3 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof1 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof2 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.proof3 uses [propext, Classical.choice, Quot.sound]
+BCC.Platform.result uses [propext, Classical.choice, Quot.sound]
+def BCC.Target : Prop :=
+{p | Nat.Prime p ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3}.Infinite
+theorem BCC.Platform.result : BCC.Target :=
+BCC.Platform.main BCC.Platform.proof1 BCC.Platform.proof2 BCC.Platform.proof3
+
+ALL THREE INPUTS AND INFINITUDE CHECKED IN LEAN 4.35.0

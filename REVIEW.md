@@ -29,3 +29,9 @@ For an independent reading of the second theorem, the only formal input needed i
 * Section 7 evaluates the exact product in [Jones and Zvonkin, equation (29)](https://math.colgate.edu/~integers/z75/z75.pdf#page=16). The [integer bounds](numerics/certify.py) distinguish it from the printed decimal in (30).
 
 The counting argument after Proposition 3 and the numerical enclosure are written and computational work. They are outside the Lean claims. See the [verification instructions](README.md) to replay the formal part.
+
+## Source editions and parameter order
+
+The [written Theorem 12 of Hughes](https://arxiv.org/pdf/2612.15815v1#page=5) fixes the band parameters and the exponent A before choosing K₀ and B. The [upstream guide](deps/hughes/README.md) lists `AuditOpenItems.thm_cofactor_joint` for the two displays together. Here we use only the second display. Its separate [`ThmCof.Std2Body` definition](deps/hughes/src/ThmCofDefs.lean#L123) lets B depend on A alone. The [formal comparison](src/BCCComparison.lean#L31) proves this order. Both Theorem 1 and Lemma 5 of our paper work with the weaker parameter order of the printed theorem. In each application the band parameters have already been fixed when the threshold for w is chosen.
+
+The numerical references are to the journal edition of Jones and Zvonkin. The printed value of c appears in [equation (18), p. 7](https://math.colgate.edu/~integers/z75/z75.pdf#page=7). The finite product over q ≤ 10¹⁰ is on [p. 16, between (29) and (30)](https://math.colgate.edu/~integers/z75/z75.pdf#page=16). In [arXiv v2, p. 6](https://arxiv.org/pdf/2401.00270v2#page=6), c appears in equation (15), and the corresponding [finite product on p. 14](https://arxiv.org/pdf/2401.00270v2#page=14) uses q ≤ 10⁸. The certified enclosure uses the infinite product and is independent of either cutoff.
