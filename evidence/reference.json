@@ -1,0 +1,10 @@
+{
+  "roots": [
+    "BCC.Target",
+    "BCC.Transfer.Estimate",
+    "BCC.Counting.family",
+    "BCC.LowerBound"
+  ],
+  "bytes": 73712663,
+  "sha256": "ef48a18a7cd64a6d3d8145a6d100d1289dd7e6391932c3484fd1d465965bb1dc"
+}

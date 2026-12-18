@@ -1,0 +1,18 @@
+{
+  "bytes": 5470496284,
+  "sha256": "731f3d47f017f9b0674de8642c295ff5c83de5452c04af6d9509eef74f461df3",
+  "specification": [
+    "BCC.Target",
+    "BCC.Transfer.Estimate",
+    "BCC.Counting.family",
+    "BCC.LowerBound"
+  ],
+  "targets": [
+    "OMA.solution",
+    "BCC.exact_target",
+    "BCC.squarefree_lower_bound",
+    "BCC.band_estimate"
+  ],
+  "gzip_sha256": "caf06b43cd39dcfc6230e00b5a6f8df0ec3a4658f8aab569e3720d9ac0bdf57c",
+  "gzip_bytes": 860052591
+}

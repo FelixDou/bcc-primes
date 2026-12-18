@@ -1,0 +1,45 @@
+EXACT TARGET MATCH
+EXACT QUANTITATIVE MATCH
+OMA.solution uses [propext, Classical.choice, Quot.sound]
+BCC.exact_target uses [propext, Classical.choice, Quot.sound]
+BCC.squarefree_lower_bound uses [propext, Classical.choice, Quot.sound]
+BCC.band_estimate uses [propext, Classical.choice, Quot.sound]
+LFunction_ne_zero_of_half_lt_re uses [propext, Classical.choice, Quot.sound]
+def BCC.Target : Prop :=
+{p | Nat.Prime p ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3}.Infinite
+theorem OMA.solution : {p | Nat.Prime p ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3}.Infinite :=
+BCC.of_nonvanishing LFunction_ne_zero_of_half_lt_re
+def BCC.Counting.family : ℕ → ℝ → Finset ℕ :=
+fun k x =>
+  {p ∈ Finset.Ioc ⌊x⌋₊ ⌊2 * x⌋₊ |
+    Nat.Prime p ∧ (∀ q ∈ (p + 2).primeFactors, q % 4 = 3) ∧ Squarefree (p + 2) ∧ (p + 2).primeFactors.card = k}
+BCC.squarefree_lower_bound :
+  ∃ k, 2 ≤ k ∧ ∃ d, 0 < d ∧ ∀ᶠ (x : ℝ) in atTop, d * x / Real.log x ^ 2 ≤ ↑(BCC.Counting.family k x).card
+def BCC.Transfer.Estimate : Prop :=
+∀ (A : ℝ),
+  0 < A →
+    ∃ B,
+      ∀ (c κ θ : ℝ),
+        2 ≤ c →
+          0 < θ →
+            θ < 1 / 2 →
+              0 < κ →
+                κ < θ →
+                  κ < (1 - 2 * θ) / 3 →
+                    ∃ K,
+                      1 ≤ K ∧
+                        ∃ C x₀,
+                          ∀ (x : ℝ),
+                            x₀ ≤ x →
+                              ∀ (t : Fin K → ℕ),
+                                StrictMono t →
+                                  have v := fun i => Real.log x ^ κ * (8 * c) ^ t i;
+                                  (∀ (i : Fin K), c * v i ≤ Real.log x ^ θ) →
+                                    ∀ (w : ℝ),
+                                      Real.log x ^ B ≤ w →
+                                        w ≤ Real.exp (Real.log x ^ (1 - κ)) →
+                                          ∀ (γ : ℕ → ℝ),
+                                            (∀ (h : ℕ), |γ h| ≤ 1) →
+                                              |∑ h ∈ Finset.Icc 1 (⌊2 * x⌋₊ + 2), γ h * BCC.Transfer.inner c v x w h| ≤
+                                                C * x * Real.log x ^ (-A)
+BCC.band_estimate : BCC.Transfer.Estimate

@@ -1,0 +1,4 @@
+Trial division through 100000 matches pi, A and the squarefree count at all five cutoffs.
+Band weights: 131220 cases, 11349 unit weights, 58635 strictly between 0 and 1.
+Every positive contribution uses the first k occupied bands. No weight exceeds g(m).
+Exact local product, divisor expansion and cancellation: 1484 checks passed.

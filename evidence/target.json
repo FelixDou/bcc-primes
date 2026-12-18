@@ -1,0 +1,7 @@
+{
+  "id": "arxiv-2401.00270",
+  "name": "OMA.S_arxiv_2401_00270.main",
+  "url": "https://github.com/lefttosolve2/open-math-agents/blob/edb36c897a058b5c3e58d24f45a231d6799adeb7/statements/arxiv-2401.00270.lean",
+  "upstream_file_sha256": "f20de1d15a4b655a7a6d70ba49815a7335a09ca2214b4c61e2cdbe0d318ad901",
+  "proposition": "{p : ℕ | p.Prime ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3}.Infinite"
+}

@@ -1,0 +1,46 @@
+Infinitude and asymptotic count of BCC primes
+Research project for Left to Solve arxiv-2401.00270
+
+Félix Doublet initiated this project and directed publication.
+OpenAI Codex (GPT-6) developed the mathematical arguments, implemented
+the formal proofs and numerical checks, and prepared the manuscript.
+The project code and scripts are distributed under the Apache License,
+Version 2.0, subject to the notices below. The paper, when included in
+paper/, is licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Original statement credit @jarrettbranch in the Left to Solve statement
+at commit edb36c897a058b5c3e58d24f45a231d6799adeb7. See licenses/OMA-NOTICE
+and licenses/OMA-LICENSE.
+
+This project includes source files from the following works.
+
+1. Scott D. Hughes, chowla-shifted-primes-lean, v1.0.0.
+Copyright 2026 Scott D. Hughes. Apache License 2.0.
+See deps/hughes/LICENSE and deps/hughes/NOTICE. The included port of
+the Bombieri--Vinogradov library from GoldbachLean is credited to
+Steve Hubbard and its contributors. Its component notices are in
+deps/hughes/vendor/bv_goldbach/LICENSE and NOTICE. All files in
+deps/hughes/ are unmodified selections. Unneeded modules and ancillary
+files were omitted. Several files in src/ use
+modified portions of Hughes's code. File headers give the provenance,
+the changes and the relevant license. This includes the cofactor,
+per-tuple sieve, Mellin, contour and band arguments and their composition.
+
+2. The Generalized Riemann Hypothesis for Dirichlet L-functions
+in Lean 4, compact edition at 72fead102f663d5c7a407964a13dc0cf9d977207.
+Copyright 2026 Anthropic, PBC. Apache License 2.0.
+The mathematical proof is credited to Levent Alpöge with Claude.
+See deps/grh/LICENSE, deps/grh/NOTICE and deps/grh/ATTRIBUTION.md.
+The file set in deps/grh/ is an unmodified selection. Only the compact
+proof and selected documentation are included.
+
+The original third-party README files describe the upstream repositories.
+This distribution builds the selected Lean sources in a single pinned
+project. Its build and verification instructions are in the top-level
+README.md. Mathlib and Lean are separate dependencies. The compressed
+kernel export, if provided, includes transitive dependencies from Lean
+and Mathlib in compiled form. See licenses/ for their license notices.
+This package makes no assertion of endorsement by the cited authors,
+the project maintainers, the platform or the problem's authors.
+

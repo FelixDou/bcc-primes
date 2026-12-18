@@ -1,0 +1,10 @@
+{
+  "hughes": {
+    "commit": "3bf815d9b2b0d058bfa353e9a12ff611e55888d8",
+    "archive_sha256": "3774596a3a256feae87abbb8628873fd135ade6919d4a357e8a04f5685f33192"
+  },
+  "grh": {
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "archive_sha256": "6c67ba7c05d2aca3c074f199baff368e3569251230ae51dcfb6f0533bbe9c36d"
+  }
+}

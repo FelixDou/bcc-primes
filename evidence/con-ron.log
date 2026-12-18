@@ -1,0 +1,13 @@
+EXPORT 5470496284 bytes SHA256 731f3d47f017f9b0674de8642c295ff5c83de5452c04af6d9509eef74f461df3
+MATCHING SPECIFICATION 73712663 bytes SHA256 ef48a18a7cd64a6d3d8145a6d100d1289dd7e6391932c3484fd1d465965bb1dc
+THEOREM TYPE MATCH OMA.solution expression 267954
+THEOREM TYPE MATCH BCC.exact_target expression 98768422
+THEOREM TYPE MATCH BCC.squarefree_lower_bound expression 1267033
+THEOREM TYPE MATCH BCC.band_estimate expression 98791337
+MAIN BUILD AND COMPARISON PASSED
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking exported declarations with con-ron
+con-ron: accepted 216560 declarations (--verified)
+
+REPLAY OK con-ron 176.5 seconds
+UNCOMPRESSED PROOF REPLAY PASSED

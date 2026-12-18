@@ -1,0 +1,11 @@
+.lake/
+.verification/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.ndjson
+*.ndjson.gz
+.DS_Store
+bcc-count
+counts-check.csv
